@@ -93,6 +93,7 @@ Example usage:
   ```typescript
   {
     primary_key?: string;
+    keep_settings?: boolean;
     meilisearch_settings?: {
       searchableAttributes?: string[];
       filterableAttributes?: string[];
@@ -107,6 +108,7 @@ Example usage:
   ```
 
 - `primary_key`: Unique identifier field for documents
+- `keep_settings` (default: true): Whether to keep existing index settings
 - `meilisearch_settings`: Custom Meilisearch index settings
 
 ## Request Configuration

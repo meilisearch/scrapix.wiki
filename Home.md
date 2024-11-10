@@ -43,6 +43,11 @@ Scrapix is an advanced web scraping and crawling project designed to simplify th
 - **URL Exclusion**: Skip specific URLs/patterns
 - **Index Control**: Choose what to index
 - **Not Found Detection**: Custom 404 detection
+- **Sitemap Support**: 
+  - Automatic sitemap discovery
+  - Custom sitemap URLs
+  - Robots.txt parsing
+  - XML sitemap processing
 
 ### Performance Settings
 - **Concurrency Control**: Limit parallel requests

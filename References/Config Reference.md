@@ -47,23 +47,40 @@ The configuration file (JSON format) supports the following options:
     urls_to_exclude?: string[];
     urls_to_index?: string[];
     urls_to_not_index?: string[];
+    use_sitemap?: boolean;
+    sitemap_urls?: string[];
   }
   ```
 
   - `urls_to_exclude`: URLs to skip during crawling
   - `urls_to_index`: Specific URLs to index (overrides start_urls)
   - `urls_to_not_index`: URLs to exclude from indexing but still crawl
+  - `use_sitemap` (default: true): Whether to use sitemaps for URL discovery
+  - `sitemap_urls`: Optional custom sitemap URLs to use instead of auto-discovery
+
+The crawler will attempt to discover and use sitemaps in the following ways:
+
+1. If `sitemap_urls` is provided, it will use those URLs directly
+2. If `use_sitemap` is true (default), it will attempt to find sitemaps at common locations:
+   - `/sitemap.xml`
+   - `/sitemap_index.xml`
+   - `/sitemap`
+   - `/robots.txt` (will extract Sitemap: directives)
+3. If no sitemap is found or if `use_sitemap` is false, it will fall back to using `start_urls`
 
 Example usage:
   ```json
   {
     "urls_to_exclude": ["https://example.com/private"],
     "urls_to_index": ["https://example.com/products"],
-    "urls_to_not_index": ["https://example.com/login"]
+    "urls_to_not_index": ["https://example.com/login"],
+    "use_sitemap": true,
+    "sitemap_urls": [
+      "https://example.com/custom-sitemap.xml",
+      "https://example.com/blog-sitemap.xml"
+    ]
   }
   ```
-
-
 
 ## Performance Settings
 

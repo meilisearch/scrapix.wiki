@@ -8,14 +8,14 @@ This guide helps you choose the optimal configuration for your specific use case
 
 If your website relies heavily on JavaScript for content rendering (e.g., Single Page Applications, dynamic content), use the Puppeteer crawler:
 
-"""json
+```json
 {
   "crawler_type": "puppeteer",
   "strategy": "default",
   "max_concurrency": 4,
   "max_requests_per_minute": 120
 }
-"""
+```
 
 Note: Lower concurrency is recommended for Puppeteer due to higher resource usage.
 
@@ -23,7 +23,7 @@ Note: Lower concurrency is recommended for Puppeteer due to higher resource usag
 
 To crawl only specific language versions of your site, use URL patterns in the configuration:
 
-"""json
+```json
 {
   "start_urls": ["https://example.com/en"],
   "urls_to_exclude": [
@@ -31,13 +31,13 @@ To crawl only specific language versions of your site, use URL patterns in the c
     "https://example.com/de/**"
   ]
 }
-"""
+```
 
 ### "I want to build a RAG system with my documentation"
 
 For Retrieval Augmented Generation (RAG) systems, use the markdown strategy to get clean, structured content:
 
-"""json
+```json
 {
   "strategy": "markdown",
   "crawler_type": "cheerio",
@@ -49,13 +49,13 @@ For Retrieval Augmented Generation (RAG) systems, use the markdown strategy to g
     ]
   }
 }
-"""
+```
 
 ### "I'm crawling an e-commerce site with structured data"
 
 For sites using Schema.org markup, use the schema strategy:
 
-"""json
+```json
 {
   "strategy": "schema",
   "schema_settings": {
@@ -71,13 +71,13 @@ For sites using Schema.org markup, use the schema strategy:
     "sortableAttributes": ["price"]
   }
 }
-"""
+```
 
 ### "I need precise control over what content is extracted"
 
 For custom content extraction needs, use the custom strategy with specific selectors:
 
-"""json
+```json
 {
   "strategy": "custom",
   "selectors": {
@@ -86,13 +86,13 @@ For custom content extraction needs, use the custom strategy with specific selec
     "category": "span.category-tag"
   }
 }
-"""
+```
 
 ### "I'm crawling a documentation site with DocSearch"
 
 For documentation sites, especially those using DocSearch-compatible frontends:
 
-"""json
+```json
 {
   "strategy": "docssearch",
   "crawler_type": "cheerio",
@@ -105,13 +105,13 @@ For documentation sites, especially those using DocSearch-compatible frontends:
     ]
   }
 }
-"""
+```
 
 ### "My site has rate limiting"
 
 To respect rate limits and prevent overloading the server:
 
-"""json
+```json
 {
   "max_concurrency": 2,
   "max_requests_per_minute": 60,
@@ -120,7 +120,7 @@ To respect rate limits and prevent overloading the server:
     "User-Agent": "Friendly Bot/1.0"
   }
 }
-"""
+```
 
 ## Performance Considerations
 
@@ -137,7 +137,7 @@ To respect rate limits and prevent overloading the server:
 4. **Respect Robots.txt**: Ensure your crawling follows site guidelines
 5. **Use Webhooks**: Enable webhook notifications for monitoring long crawls
 
-"""json
+```json
 {
   "webhook_url": "https://your-monitoring.com/webhook",
   "webhook_payload": {
@@ -145,5 +145,5 @@ To respect rate limits and prevent overloading the server:
     "source": "docs-crawler"
   }
 }
-"""
+```
 

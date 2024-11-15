@@ -55,7 +55,7 @@ The configuration file (JSON format) supports the following options:
   - `urls_to_exclude`: URLs to skip during crawling
   - `urls_to_index`: Specific URLs to index (overrides start_urls)
   - `urls_to_not_index`: URLs to exclude from indexing but still crawl
-  - `use_sitemap` (default: true): Whether to use sitemaps for URL discovery
+  - `use_sitemap` (default: false): Whether to use sitemaps for URL discovery
   - `sitemap_urls`: Optional custom sitemap URLs to use instead of auto-discovery
 
 The crawler will attempt to discover and use sitemaps in the following ways:

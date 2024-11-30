@@ -77,7 +77,7 @@ Example usage:
     "use_sitemap": true,
     "sitemap_urls": [
       "https://example.com/custom-sitemap.xml",
-      "https://example.com/blog-sitemap.xml"
+      "https://example.com/playground-sitemap.xml"
     ]
   }
   ```
